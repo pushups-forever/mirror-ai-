@@ -356,14 +356,12 @@ const L={
  unsure:"That’s okay. There’s no wrong answer.",
  again:"Sure, no problem.",
  jp:"Can you try that in English? Even one word is fine.",
- agree:["Yeah, I think so too.","Right?"],
  turn:"That’s a good question.",
  bye:"Great talking with you. See you next time!",
- cheer:"You did it! Nice speaking!",
  next:"Let me ask you something."
 };
 const LJP={[L.open]:"やあ！会えてうれしいよ。",[L.more]:"もう少し教えてくれる？",[L.unsure]:"大丈夫。まちがいの答えはないよ。",[L.again]:"もちろん、いいよ。",[L.jp]:"英語で言ってみてくれる？ 1語だけでもいいよ。",[L.turn]:"いい質問だね。",[L.bye]:"話せて楽しかった。またね！",[L.next]:"聞いてもいい？",
- "That sounds great!":"それはいいね！","I’m so happy to hear that.":"それを聞いてうれしいよ。","Oh no, that sounds tough.":"うわ、それは大変だね。","I’m sorry to hear that.":"それは残念だったね。","That makes a lot of sense.":"なるほど、よく分かるよ。","Thank you for telling me why.":"理由を教えてくれてありがとう。","Yeah, I think so too.":"うん、私もそう思う。","Right?":"だよね？",
+ "That sounds great!":"それはいいね！","I’m so happy to hear that.":"それを聞いてうれしいよ。","Oh no, that sounds tough.":"うわ、それは大変だね。","I’m sorry to hear that.":"それは残念だったね。","That makes a lot of sense.":"なるほど、よく分かるよ。","Thank you for telling me why.":"理由を教えてくれてありがとう。",
  "Oh, that’s lovely.":"わあ、すてきだね。","I like how you said that.":"その言い方、好きだな。","Mm, I see what you mean.":"うん、言いたいこと分かるよ。","That makes me smile.":"笑顔になっちゃうな。","No way! That’s so cool!":"うそ！最高じゃん！","Ha, I love that!":"はは、それいいね！","Oh, nice one!":"お、いいね！","Awesome, awesome!":"すごい、すごい！","Hmm, interesting.":"ふうん、おもしろい。","Now that’s a good point.":"それはいい指摘ね。","I hadn’t thought of that.":"それは思いつかなかった。","Fair enough. I like it.":"なるほど。気に入ったわ。","Ah, very good.":"ああ、とてもいいね。","Well said, my friend.":"よく言った、友よ。","How fascinating.":"実に興味深い。","Splendid. Thank you for sharing.":"すばらしい。話してくれてありがとう。",
  [CHARS.bear.self]:"私？ あったかいココアと静かな日が好き。",[CHARS.fox.self]:"ぼく？ いつでも冒険したいね！",[CHARS.cat.self]:"私？ 良い本と日の当たる窓辺が好き。",[CHARS.owl.self]:"私かね？ 夜長の読書が楽しみでね。"};
 [...TOPICS,FREE].forEach(t=>t.q.forEach(q=>LJP[q[0]]=q[1]));
@@ -536,7 +534,7 @@ async function speak(lines,cb,id){
  stopSpeak();const my=SPKID;id=id||S.char;
  for(const t of [].concat(lines)){
   if(my!==SPKID)return;
-  const k=vkey(t),env=VP&&VP.chars[id]&&VP.chars[id][k];
+  const k=vkey(t),env=!S.voices[id]&&VP&&VP.chars[id]&&VP.chars[id][k];
   if(!(env&&await playClip(id,k,env,my))&&my===SPKID){
    for(const s of (t.match(/[^.!?]+[.!?]*\s*/g)||[t])){if(my!==SPKID)return;await synth(id,s.trim(),my)}
   }
@@ -1078,7 +1076,7 @@ function vSettings(){
  "<div class='set'><b>声の感度</b><p class='sub'>拾われにくいときは「高い」、まわりがうるさいときは「低い」。</p>"+seg("sens",S.sens||"mid",[["high","高い"],["mid","ふつう"],["low","低い"]])+"</div>"+
  "<div class='set'><b>聞き取りの方法</b><p class='sub'>「録音」は、自分の声を聞き返して自分で判定します。スマホの「おまかせ」は文字起こしになります。</p>"+seg("micMode",S.micMode||"auto",[["auto","おまかせ"],["text","文字起こし"],["rec","録音"]])+"</div></div>"+
  "<div class='card' style='margin-top:0'><h2 style='margin:0 0 14px'>キャラクターの声</h2><div class='set'><b>話す速さ</b><p class='sub'></p>"+seg("rate",String(S.rate),[["0.8","ゆっくり"],["0.9","少しゆっくり"],["1","ふつう"]])+"</div>"+
- "<div class='set'><b>それぞれの声</b><p class='sub'>「おまかせ」は、キャラクターに合う声を選びます。</p>"+Object.keys(CHARS).map(k=>"<div class='vrow'>"+ava(k)+"<select data-voice='"+k+"' aria-label='"+CHARS[k].n+"の声'><option value=''>"+CHARS[k].n+"：おまかせ</option>"+vs.map(v=>"<option value='"+E(v.voiceURI)+"'"+(S.voices[k]===v.voiceURI?" selected":"")+">"+E(vname(v))+"</option>").join("")+"</select><button class='iconb' data-act='hi' data-k='"+k+"' aria-label='"+CHARS[k].n+"の声を聞く'>"+I("vol")+"</button></div>").join("")+"</div></div></div>";
+ "<div class='set'><b>それぞれの声</b><p class='sub'>「専用の声」が基本です。端末に入っている声にも変えられます。</p>"+Object.keys(CHARS).map(k=>"<div class='vrow'>"+ava(k)+"<select data-voice='"+k+"' aria-label='"+CHARS[k].n+"の声'><option value=''>"+CHARS[k].n+"：専用の声</option>"+vs.map(v=>"<option value='"+E(v.voiceURI)+"'"+(S.voices[k]===v.voiceURI?" selected":"")+">"+E(vname(v))+"</option>").join("")+"</select><button class='iconb' data-act='hi' data-k='"+k+"' aria-label='"+CHARS[k].n+"の声を聞く'>"+I("vol")+"</button></div>").join("")+"</div></div></div>";
 }
 
 /* ========== 記録 ========== */
