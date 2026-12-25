@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="動画の会話をまねして、キャラクターと話して、英語がすぐ出るようになる練習アプリ">
+<meta name="description" content="会話をミラーリングして、キャラクターと話して、英語がすぐ出るようになる練習アプリ">
 <title>Mirror AI</title>
 <link rel="icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -90,15 +90,37 @@ details[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 .mate b{font-size:18px;font-weight:900;display:block;line-height:1.4}
 .mate .grow{padding-bottom:14px}
 .done-tag{display:inline-flex;align-items:center;gap:4px;background:var(--ok-bg);color:#086b4e;font-size:13px;font-weight:900;border-radius:99px;padding:3px 11px;margin-top:4px}
-.streak{display:flex;gap:18px;align-items:center}
-.mir{position:relative;width:96px;height:122px;flex:none;border-radius:50%;border:6px solid var(--ink);background:linear-gradient(150deg,#cfe4ff,#f3e6ff);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
-.mir .ava{width:104px;margin:0 -10px -8px;flex:none}
-.mir .fog{position:absolute;inset:0;background:rgba(236,240,248,.93);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-.num{font-size:50px;font-weight:900;line-height:1}.num small{font-size:16px;margin-left:5px}
-.week{display:flex;gap:4px;margin-top:18px}
-.week>div{flex:1;text-align:center;font-size:12px;color:var(--sub);font-weight:700}
-.wd{width:34px;height:34px;margin:4px auto 0;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:#fff;font-size:13px}
-.wd.half{background:#a5e0cb}.wd.full{background:var(--ok)}.wd.today{box-shadow:0 0 0 2.5px var(--card),0 0 0 4.5px var(--ink)}
+.stk{background:#20215a;color:#fff;border-radius:28px;padding:22px 20px 20px;margin:14px 0;box-shadow:0 18px 36px -20px rgba(23,26,53,.8)}
+.stk .sub{color:#c9cbf2}
+.stk-t{display:flex;gap:20px;align-items:center}
+.mir{position:relative;width:112px;height:146px;flex:none;border-radius:50%;border:6px solid #f4c95d;background:linear-gradient(155deg,#d8ebff,#f3e4ff);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.mir .ava{width:124px;margin:0 -12px -10px;flex:none}
+.mir .fog{position:absolute;inset:0;background:#e6eaf5}
+.mir::after{content:"";position:absolute;left:16%;top:8%;width:14px;height:52px;border-radius:99px;background:rgba(255,255,255,.75);transform:rotate(24deg)}
+.num{font-size:78px;font-weight:900;line-height:.95;letter-spacing:-.03em}.num small{font-size:20px;margin-left:6px;letter-spacing:0}
+.stk-m{font-size:17px;font-weight:900;margin:8px 0 0;line-height:1.45}
+.week{display:flex;gap:4px;margin:22px 0 0}
+.week>div{flex:1;text-align:center;font-size:12px;color:#c9cbf2;font-weight:700;border-radius:16px;padding:6px 0 8px}
+.week>.now{background:rgba(255,255,255,.13);color:#fff}
+.wd{position:relative;width:100%;max-width:42px;margin:4px auto 0;display:block}
+.wd path{fill:none;stroke-width:4.500;stroke-linecap:round;stroke:rgba(255,255,255,.2)}
+.wd .a{stroke:#8fc7ff}.wd .b{stroke:#ffb27a}
+.wd text{font:900 13px "Zen Maru Gothic",sans-serif;fill:#fff;text-anchor:middle}
+.lgd{display:flex;gap:16px;justify-content:center;font-size:13px;font-weight:700;color:#e4e5fb;margin-top:10px}
+.lgd i{display:inline-block;width:14px;height:5px;border-radius:9px;margin-right:6px;vertical-align:middle}
+.road{position:relative;display:flex;justify-content:space-between;margin:24px 0 0;padding:0}
+.road::before,.road>u{content:"";position:absolute;left:18px;right:18px;top:16px;height:5px;border-radius:9px;background:rgba(255,255,255,.18)}
+.road>u{right:auto;background:#f4c95d;width:calc((100% - 36px)*var(--p))}
+.road div{position:relative;width:37px;height:37px;border-radius:50%;background:#3b3d80;color:#d5d6f7;font-weight:900;font-size:14px;display:grid;place-items:center}
+.road .on{background:#f4c95d;color:#20215a}.road .nx{box-shadow:0 0 0 3px #f4c95d;color:#fff}
+.goalline{text-align:center;font-size:14px;font-weight:700;margin:12px 0 0;color:#fff}
+.pop{position:fixed;inset:0;z-index:60;background:rgba(18,20,42,.66);display:grid;place-items:center;padding:18px;overflow:auto}
+.pop .stk{width:min(100%,420px);margin:0;text-align:center;animation:popin .35s cubic-bezier(.2,.9,.3,1.2)}
+.pop .stk-t{flex-direction:column;gap:12px}.pop .mir{width:140px;height:182px}.pop .mir .ava{width:154px}
+.pop .fog{animation:wipe 1.5s .5s both}
+.pop .btn{margin-top:22px;background:#fff;color:#20215a}
+@keyframes popin{from{transform:scale(.86);opacity:0}}
+@keyframes wipe{from{opacity:.95}}
 
 /* 目標 */
 .onb{max-width:460px;margin:0 auto;padding-top:4vh;text-align:center}
@@ -107,10 +129,10 @@ details[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 .opt{border:0;background:var(--card);border-radius:18px;padding:14px 18px;font-weight:900;box-shadow:var(--sh);text-align:left;min-height:54px;display:flex;justify-content:space-between;align-items:center}
 .opt:hover{background:var(--soft)}
 
-/* 動画一覧 */
+/* ミラーリング一覧 */
 .filters{display:flex;gap:8px;overflow-x:auto;margin:12px -16px;padding:2px 16px;scrollbar-width:none}
 .filters .chip{flex:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px}
 .clip{border:0;padding:0;background:var(--card);border-radius:20px;overflow:hidden;text-align:left;box-shadow:var(--sh);display:flex;flex-direction:column;transition:transform .12s}
 .clip .th{position:relative;aspect-ratio:4/3;background:#ccd}
 .clip img{width:100%;height:100%;object-fit:cover;display:block}
@@ -123,6 +145,11 @@ details[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 .how div{display:flex;gap:12px;align-items:flex-start;font-size:15px}
 .how i{font-style:normal;font-weight:900;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--pri);display:grid;place-items:center;flex:none}
 
+.flow{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.flow li{position:relative;background:var(--soft);border-radius:18px;padding:13px 4px 11px;text-align:center;color:var(--pri)}
+.flow .ic{font-size:21px;display:block;margin:0 auto 5px}
+.flow b{display:block;font-size:14px;font-weight:900;color:var(--ink);line-height:1.35}.flow span{font-size:12px;color:var(--sub);line-height:1.35;display:block}
+.flow li+li::before{content:"";position:absolute;left:-7px;top:50%;margin-top:-5px;border:5px solid transparent;border-left-color:var(--pri);border-right:0}
 /* 練習画面 */
 .bar1{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .bar1 b{font-size:17px;font-weight:900;line-height:1.35}
@@ -248,6 +275,14 @@ body.rp .tapz{pointer-events:none}body.rp .tapz i{opacity:0}
 body.rp .dock,body.rp .guide{display:none}
 @media(max-width:899px){body.rp .stage:not(.land){height:36vh}.topics{grid-template-columns:1fr 1fr}}
 @media(max-width:360px){.stp{font-size:11px;letter-spacing:-.03em}.topic{padding:12px 10px;font-size:14px;gap:7px}.topic span{font-size:20px}}
+.tab{white-space:nowrap;letter-spacing:-.02em}
+@media(max-width:360px){.num{font-size:62px}.stk{padding:18px 14px}.stk-t{gap:14px}.mir{width:94px;height:122px}.mir .ava{width:106px}.flow b{font-size:12px;letter-spacing:-.05em}.flow span{display:none}}
+@media(min-width:720px){
+ main:not(.wide){max-width:860px}
+ .hm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+ .hm .stk{margin-top:0}.flow li{padding:16px 10px}.flow b{font-size:16px}.flow span{font-size:13px}
+ .grid{grid-template-columns:repeat(3,1fr)}
+}
 @media(min-width:900px){
  main{padding-top:28px}
  .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -381,7 +416,7 @@ function ava(id,cls){
  return"<svg class='ava "+(cls||"")+"' viewBox='0 0 200 200' aria-hidden='true'><g class='bd'>"+(D[id]||D.bear)+"</g></svg>";
 }
 /* ========== アイコン ========== */
-const IC={home:"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z",film:"M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM10 9l5 3-5 3z",chat:"M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5zM9 12h.01M13 12h.01M17 12h.01",chart:"M4 20V11M10 20V4M16 20v-7M21 20H3",gear:"M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4",back:"M15 5l-7 7 7 7",fwd:"M9 5l7 7-7 7",mic:"M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3",vol:"M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6M19.500 6.500a8 8 0 0 1 0 11",key:"M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M8 14h8",bulb:"M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10.500c-.7.700-1 1.500-1 2.500H9c0-1-.3-1.800-1-2.500A6 6 0 0 1 12 3z",loop:"M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3",check:"M5 12l5 5 9-10",text:"M4 6h16M4 12h16M4 18h10",flag:"M5 21V4h13l-3 4 3 4H5"};
+const IC={home:"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z",mirror:"M12 2.500c3.600 0 6 3 6 7s-2.400 7-6 7-6-3-6-7 2.400-7 6-7zM12 16.500v5M8.500 21.500h7M9.500 9.500l3.500-3.500M11.500 12l3-3",mouth:"M4 12c3-4 5.500-5 8-3.500C14.500 7 17 8 20 12c-3 4-5.500 5.500-8 5.500S7 16 4 12zM4 12h16",eye:"M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z",ear:"M7 10a5 5 0 0 1 10 0c0 3.500-3.500 4-3.500 7a3 3 0 0 1-5.500 1.700M10 10a2 2 0 0 1 4 0c0 1.500-1.500 2-1.500 3.500",chat:"M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5zM9 12h.01M13 12h.01M17 12h.01",chart:"M4 20V11M10 20V4M16 20v-7M21 20H3",gear:"M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4",back:"M15 5l-7 7 7 7",fwd:"M9 5l7 7-7 7",mic:"M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3",vol:"M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6M19.500 6.500a8 8 0 0 1 0 11",key:"M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M8 14h8",bulb:"M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10.500c-.7.700-1 1.500-1 2.500H9c0-1-.3-1.800-1-2.500A6 6 0 0 1 12 3z",loop:"M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3",check:"M5 12l5 5 9-10",text:"M4 6h16M4 12h16M4 18h10",flag:"M5 21V4h13l-3 4 3 4H5"};
 const FILL={play:"M8 5v14l11-7z",stop:"M7 7h10v10H7z",pause:"M7 5h3.500v14H7zM13.500 5H17v14h-3.500z",send:"M3 20l18-8L3 4v6l11 2-11 2z"};
 const I=n=>FILL[n]?"<svg class='ic f' viewBox='0 0 24 24' aria-hidden='true'><path d='"+FILL[n]+"'/></svg>":"<svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='"+IC[n]+"'/></svg>";
 
@@ -470,7 +505,7 @@ const LB={3:"鏡の曇りが晴れ始める",7:"表情がはっきり映る",14:
 function dayTypes(){const d={};S.lessons.forEach(l=>{const k=day(l.t);d[k]=d[k]||{m:0,s:0};d[k].m++});S.talks.forEach(l=>{const k=day(l.t);d[k]=d[k]||{m:0,s:0};d[k].s++});return d}
 function streak(){const d=dayTypes();let n=0;const t=new Date();if(!d[day(t)])t.setDate(t.getDate()-1);while(d[day(t)]){n++;t.setDate(t.getDate()-1)}return n}
 function longest(){const ks=Object.keys(dayTypes()).map(k=>{const p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2]).getTime()}).sort((a,b)=>a-b);let b=0,c=0,prev=0;ks.forEach(t=>{c=(prev&&Math.round((t-prev)/864e5)===1)?c+1:1;if(c>b)b=c;prev=t});return b}
-function markDone(n){const id=CLIPS[MC.i].id;S.prog[id]=S.prog[id]||{};S.prog[id][n]=true;if(n===4)S.lessons.push({t:Date.now(),id});save()}
+function markDone(n){const id=CLIPS[MC.i].id;S.prog[id]=S.prog[id]||{};S.prog[id][n]=true;if(n===4){noteDay();S.lessons.push({t:Date.now(),id})}save()}
 
 /* ========== キャラクターの声 ==========
    1. voice/ フォルダに録音済みの声があれば、それを使う
@@ -668,7 +703,7 @@ const STEPS=[
  {n:"見る",t:"見て、意味をつかむ",d:"字幕で場面をつかみましょう。声は出さなくてOKです。",go:"通しで見る"},
  {n:"一緒に言う",t:"お手本と一緒に言う",d:"字幕を見ながら、お手本と同時に声を出しましょう。",go:"一緒に言う"},
  {n:"字幕なし",t:"字幕を消して、一緒に言う",d:"耳で聞いた音を、同じ高さと間でまねしましょう。",go:"字幕なしで言う"},
- {n:"自分で言う",t:"動画が止まったら、自分から言う",d:"あなたの番で止まります。「いま！」のあとに英語で言いましょう。",go:"はじめる"}
+ {n:"自分で言う",t:"お手本が止まったら、自分から言う",d:"あなたの番で止まります。「いま！」のあとに英語で言いましょう。",go:"はじめる"}
 ];
 let MC={i:0,role:"me",step:1};
 let RP={cur:null,rows:null};
@@ -717,7 +752,7 @@ async function lineByLine(){
  }
  finishStep(n);
 }
-function finishStep(n){const was=isDone(CLIPS[MC.i].id,n);markDone(n);refreshClip();if(!was&&n<4)toast("ステップ"+n+" クリア！")}
+function finishStep(n){const was=isDone(CLIPS[MC.i].id,n);markDone(n);refreshClip();celebrate();if(!was&&n<4)toast("ステップ"+n+" クリア！")}
 function primary(){
  if(MC.step===4){runRoleplay();return}
  const c=CLIPS[MC.i],n=MC.step,tok=startPlay();
@@ -804,7 +839,7 @@ function linesHTML(){
 function rolesHTML(){const c=CLIPS[MC.i];return c.roles?"<div class='row' style='gap:8px;margin-bottom:12px'><span class='sub'>あなたの役</span>"+c.roles.map(r=>"<button class='chip "+(MC.role===r.k?"on":"")+"' data-act='role' data-k='"+r.k+"'>"+E(r.n)+"</button>").join("")+"</div>":""}
 function barInner(){
  const id=CLIPS[MC.i].id,done=isDone(id,MC.step),s=STEPS[MC.step-1];
- if(MC.step===4&&done)return"<button class='btn ghost' data-act='primary'>もう一回</button><button class='btn' data-act='clipNext'>次の動画へ</button>";
+ if(MC.step===4&&done)return"<button class='btn ghost' data-act='primary'>もう一回</button><button class='btn' data-act='clipNext'>次の場面へ</button>";
  if(done)return"<button class='btn ghost' data-act='primary'>もう一回</button><button class='btn' data-act='nextStep'>次のステップ"+I("fwd")+"</button>";
  return"<button class='btn' data-act='primary'>"+I(MC.step===4?"mic":"play")+s.go+"</button>";
 }
@@ -821,7 +856,7 @@ function refreshClip(){
 function lvBadge(c){const n=c.lv||2;return"<span class='lv lv"+n+"'>"+["","やさしい","ふつう","むずかしい"][n]+"</span>"}
 function vClip(){
  const c=CLIPS[MC.i],b=c.band||[70,14],len=c.end-c.start,st="top:"+b[0]+"%;height:"+b[1]+"%";
- return"<div class='bar1'><button class='iconb' data-act='clipBack' aria-label='動画一覧へ戻る'>"+I("back")+"</button><b class='grow'>"+E(c.t)+"</b>"+lvBadge(c)+"</div>"+
+ return"<div class='bar1'><button class='iconb' data-act='clipBack' aria-label='ミラーリングの一覧へ戻る'>"+I("back")+"</button><b class='grow'>"+E(c.t)+"</b>"+lvBadge(c)+"</div>"+
  "<div class='two'><div class='stick'><div class='steps' id='steps'></div><div class='guide' id='guide'></div>"+
  "<div class='stage "+(c.land?"land":"")+"' id='stage'><div class='bk' style='background-image:url(thumbs/"+c.id+".jpg)'></div><div class='vbox'><video id='vid' src='"+c.src+"#t="+(c.start+.1)+"' playsinline preload='auto'></video>"+(c.nomask?"":"<div class='vmask' style='"+st+"'></div>")+"</div>"+
  "<div id='sub' class='subt' style='"+st+"'></div><button class='tapz' id='tapz' data-act='tap' aria-label='再生'><i id='tapi'>"+I("play")+"</i></button><div id='ov' class='ov'></div></div>"+
@@ -849,8 +884,9 @@ function goStep(n){startPlay();RP={cur:null,rows:null};MC.step=n;refreshClip()}
 let LVF=0;
 function vMirror(){
  const got=CLIPS.reduce((a,c)=>a+doneN(c),0),all=CLIPS.length*4;
- return"<h1>ミラーリング</h1><p class='sub'>会話を、英語のまま場面ごとまねする練習です。</p>"+
- "<details class='card'><summary>練習のしかた</summary><div class='how'>"+STEPS.map((s,k)=>"<div><i>"+(k+1)+"</i><span><b>"+s.n+"</b><br><span class='sub'>"+s.d+"</span></span></div>").join("")+"</div><p class='sub' style='margin-top:12px'>「日本語 → 英語」と訳さずに、「場面 → 英語」で返せることを目指します。</p></details>"+
+ return"<h1>ミラーリング</h1><p class='sub'>お手本の話し方を、鏡のようにそのまままねして、自分の英語にする練習です。</p>"+
+ "<ol class='flow'>"+STEPS.map((x,k)=>"<li>"+I(["eye","mouth","ear","mic"][k])+"<b>"+x.n+"</b><span>"+["場面をつかむ","声を重ねる","耳でまねる","鏡なしで話す"][k]+"</span></li>").join("")+"</ol>"+
+ "<h2>まねする場面をえらぶ</h2>"+
  "<div class='filters'>"+["すべて","やさしい","ふつう","むずかしい"].map((x,k)=>"<button class='chip "+(LVF===k?"on":"")+"' data-act='lvf' data-n='"+k+"'>"+x+"</button>").join("")+"</div>"+
  "<div class='grid'>"+CLIPS.map((c,i)=>({c,i})).filter(x=>!LVF||(x.c.lv||2)===LVF).sort((a,b)=>(a.c.lv||2)-(b.c.lv||2)).map(({c,i})=>{const n=doneN(c);
   return"<button class='clip' data-act='clipOpen' data-i='"+i+"'><span class='th'><img src='thumbs/"+c.id+".jpg' alt='' loading='lazy'>"+lvBadge(c)+"</span><span class='bd'><b>"+E(c.t)+"</b><span class='pg'>"+[1,2,3,4].map(k=>"<i class='"+(isDone(c.id,k)?"on":"")+"'></i>").join("")+"<span>"+(n===4?"クリア":n+"/4")+"</span></span></span></button>"}).join("")+"</div>"+
@@ -871,7 +907,7 @@ function vTalk(){
  "<p class='sub' style='margin-top:12px'>終わると点数とアドバイスが出ます。フリートークは、好きなところで終われます。</p></div>";
 }
 function leave(){
- RUN++;setRp(false);if(CTL)CTL.cancel();stopSpeak();MYV.pause();RP={cur:null,rows:null};LOOP=false;
+ RUN++;setRp(false);closePop();if(CTL)CTL.cancel();stopSpeak();MYV.pause();RP={cur:null,rows:null};LOOP=false;
  const v=$("vid");if(v)v.pause();PLAYING=false;
 }
 const pickOne=a=>a[Math.floor(Math.random()*a.length)];
@@ -993,7 +1029,7 @@ function localReport(){
   language_fb:fixes.length?"文法で直せるところが"+fixes.length+"つ見つかりました。下で確認しましょう。":"よくある文法ミスは見つかりませんでした。"};
 }
 const keepLog=()=>T.log.map(m=>({r:m.r,t:m.t,lat:m.lat,skip:m.skip}));
-function pushTalk(j){T.rep=j;S.talks.push({t:T.t,topic:T.tp.n,tid:T.id,char:T.char,score:j.content+j.language,cont:j.content,lang:j.language,cefr:j.cefr,lats:T.lat,rep:j,log:keepLog()});save()}
+function pushTalk(j){T.rep=j;noteDay();S.talks.push({t:T.t,topic:T.tp.n,tid:T.id,char:T.char,score:j.content+j.language,cont:j.content,lang:j.language,cefr:j.cefr,lats:T.lat,rep:j,log:keepLog()});save()}
 async function report(){
  if(CTL)CTL.cancel();stopSpeak();
  T.st="done";T.rep=null;T.err="";view="report";render();const my=T;
@@ -1005,7 +1041,7 @@ async function report(){
   if(T!==my)return;
   if(e&&e.code==="none")pushTalk(localReport());else T.err="採点できませんでした。";
  }
- if(T===my&&view==="report")render();
+ if(T===my&&view==="report"){render();celebrate()}
 }
 function vChat(){
  if(!T)return"";
@@ -1042,6 +1078,43 @@ function vReport(){
  "<div class='row'><button class='btn ghost' data-act='tagain'>もう一度話す</button><button class='btn' data-go='home'>ホームへ</button></div><p class='sub'>点数は"+(r.local?"話した量・つなぎ言葉・よくある文法ミスから、アプリが計算した":"AIによる")+"目安です。公式の英語試験のスコアではありません。</p>");
 }
 
+/* ========== 連続記録 ========== */
+const ROAD=[3,7,14,30,60];
+// 続けた日数にあわせて、鏡の曇りが晴れていく
+function fogOf(n){const p=[[0,.9],[1,.76],[3,.52],[7,.24],[14,.08],[30,0]];for(let i=1;i<p.length;i++)if(n<=p[i][0]){const[a,x]=p[i-1],[b,y]=p[i];return x+(y-x)*(n-a)/(b-a)}return 0}
+function streakMsg(n,any){
+ if(!any)return n?"今日やれば "+(n+1)+"日目です":longest()?"また今日から始めよう":"今日から鏡をみがこう";
+ return LB[n]?LB[n]+"！":n===1?"1日目、スタート！":longest()===n&&n>3?"自己ベスト更新中！":"今日の分は達成です";
+}
+function weekHTML(){
+ const D=dayTypes();let h="";
+ for(let j=6;j>=0;j--){const t=new Date();t.setDate(t.getDate()-j);const y=D[day(t)]||{m:0,s:0};
+  h+="<div class='"+(j?"":"now")+"'>"+"日月火水木金土"[t.getDay()]+"<svg class='wd' viewBox='0 0 40 40' role='img' aria-label='"+(t.getMonth()+1)+"月"+t.getDate()+"日 "+(y.m?"ミラーリング済み ":"")+(y.s?"会話済み":"")+(y.m||y.s?"":"記録なし")+"'><path class='"+(y.m?"a":"")+"' d='M17 4.500A16 16 0 0 0 17 35.500'/><path class='"+(y.s?"b":"")+"' d='M23 4.500A16 16 0 0 1 23 35.500'/><text x='20' y='24.700'>"+t.getDate()+"</text></svg></div>"}
+ return"<div class='week'>"+h+"</div><div class='lgd'><span><i style='background:#8fc7ff'></i>ミラーリング</span><span><i style='background:#ffb27a'></i>会話</span></div>";
+}
+function roadHTML(n){
+ const nx=ROAD.find(m=>m>n);let p=1;
+ if(nx){const i=ROAD.indexOf(nx),a=i?ROAD[i-1]:0;p=i?((i-1)+(n-a)/(nx-a))/(ROAD.length-1):0}
+ return"<div class='road' style='--p:"+p.toFixed(3)+"' aria-hidden='true'><u></u>"+ROAD.map(m=>"<div class='"+(n>=m?"on":m===nx?"nx":"")+"'>"+m+"</div>").join("")+"</div><p class='goalline'>"+(nx?"あと"+(nx-n)+"日で「"+LB[nx]+"」":"鏡は、すみずみまで澄みました")+"</p>";
+}
+function streakCard(){
+ const n=streak(),any=!!dayTypes()[day(Date.now())],b=longest();
+ return"<section class='stk' aria-label='連続記録'><div class='stk-t'><div class='mir'>"+ava(S.char)+"<div class='fog' style='opacity:"+fogOf(n).toFixed(2)+"'></div></div><div class='grow'><div class='num'>"+n+"<small>日連続</small></div><p class='stk-m'>"+streakMsg(n,any)+"</p>"+(b>n?"<span class='sub'>最長 "+b+"日</span>":"")+"</div></div>"+weekHTML()+roadHTML(n)+"</section>";
+}
+/* その日の最初の練習が終わったら、連続記録がのびたことを知らせる */
+let STREAKUP=false,POPBACK=null;
+const noteDay=()=>{if(!dayTypes()[day(Date.now())])STREAKUP=true};
+function celebrate(){
+ if(!STREAKUP)return;STREAKUP=false;const n=streak(),v=view;
+ setTimeout(()=>{
+  if(view!==v||$("pop"))return;POPBACK=document.activeElement;
+  const e=document.createElement("div");e.id="pop";e.className="pop";e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");e.setAttribute("aria-label",n+"日連続");
+  e.innerHTML="<div class='stk'><div class='stk-t'><div class='mir'>"+ava(S.char)+"<div class='fog' style='opacity:"+fogOf(n).toFixed(2)+"'></div></div><div><div class='num'>"+n+"<small>日連続</small></div><p class='stk-m'>"+streakMsg(n,true)+"</p></div></div>"+weekHTML()+roadHTML(n)+"<button class='btn' data-act='popClose'>結果を見る</button></div>";
+  document.body.appendChild(e);e.querySelector("button").focus();
+ },700);
+}
+function closePop(){const e=$("pop");if(e){e.remove();if(POPBACK&&POPBACK.isConnected)POPBACK.focus({preventScroll:true})}}
+
 /* ========== ホーム ========== */
 let GOALSKIP=false;
 const GOAL_IDEAS=["海外で困らない","外国人と雑談できる","英語で自分の意見を言える","英語で仕事の話ができる","旅先で道を聞ける"];
@@ -1052,16 +1125,12 @@ function vGoal(){
  "<p style='margin-top:14px'><button class='link' data-act='goalLater'>"+(S.goal?"変えずに戻る":"あとで決める")+"</button></p></div>";
 }
 function vHome(){
- const k=day(Date.now()),D=dayTypes(),td=D[k]||{m:0,s:0},n=streak(),i=nextClip(),c=CLIPS[i],dn=doneN(c),C=CHARS[S.char];
- const nm="日月火水木金土";let w="";
- for(let j=6;j>=0;j--){const t=new Date();t.setDate(t.getDate()-j);const y=D[day(t)]||{m:0,s:0},cls=y.m&&y.s?"full":y.m||y.s?"half":"";w+="<div>"+nm[t.getDay()]+"<div class='wd "+cls+(j?"":" today")+"'>"+(cls==="full"?I("check"):"")+"</div></div>"}
- const nx=[3,7,14,30,60].find(m=>m>n),any=td.m||td.s;
+ const k=day(Date.now()),D=dayTypes(),td=D[k]||{m:0,s:0},i=nextClip(),c=CLIPS[i],dn=doneN(c),C=CHARS[S.char];
  return"<div class='top'><span class='brand'>Mirror AI</span><button class='iconb' data-go='settings' aria-label='設定'>"+I("gear")+"</button></div>"+
  "<button class='goal' data-act='goalOpen'><span class='sub'>"+I("flag")+"わたしの目標</span><b>"+E(S.goal&&S.goal.t||"目標を決める")+"</b></button>"+
- "<div class='two'><div><button class='next' data-act='clipOpen' data-i='"+i+"'><img src='thumbs/"+c.id+".jpg' alt=''><span class='in'><span class='grow'><span>"+(dn&&dn<4?"つづきから":dn===4?"もう一度チャレンジ":"今日のミラーリング")+"</span><b>"+E(c.t)+"</b><span>"+(dn&&dn<4?"ステップ"+([1,2,3,4].find(q=>!isDone(c.id,q)))+"：":"")+STEPS[(([1,2,3,4].find(q=>!isDone(c.id,q)))||1)-1].n+"</span>"+(td.m?"<br><span class='done-tag'>"+I("check")+"今日はクリア済み</span>":"")+"</span><span class='play'>"+I("play")+"</span></span></button>"+
+ "<div class='hm'><div><button class='next' data-act='clipOpen' data-i='"+i+"'><img src='thumbs/"+c.id+".jpg' alt=''><span class='in'><span class='grow'><span>"+(dn&&dn<4?"つづきから":dn===4?"もう一度チャレンジ":"今日ミラーリングする場面")+"</span><b>"+E(c.t)+"</b><span>"+(dn&&dn<4?"ステップ"+([1,2,3,4].find(q=>!isDone(c.id,q)))+"：":"")+STEPS[(([1,2,3,4].find(q=>!isDone(c.id,q)))||1)-1].n+"</span>"+(td.m?"<br><span class='done-tag'>"+I("check")+"今日はクリア済み</span>":"")+"</span><span class='play'>"+I("play")+"</span></span></button>"+
  "<button class='mate' style='"+cvars(C)+"' data-go='talk'>"+ava(S.char)+"<span class='grow'><b>"+C.n+"と話す</b><span class='sub'>英語で"+(S.turns||3)+"往復。最後に点数が出ます</span>"+(td.s?"<br><span class='done-tag'>"+I("check")+"今日はクリア済み</span>":"")+"</span></button></div>"+
- "<div class='card' style='margin-top:0'><div class='streak'><div class='mir'>"+ava(S.char)+"<div class='fog' style='opacity:"+Math.max(0,.92-n/14)+"'></div></div><div class='grow'><div class='num'>"+n+"<small>日連続</small></div><p style='margin:4px 0'><b>"+(any?"今日の分は達成です":n?"今日やれば "+(n+1)+" 日目":"今日から鏡をみがこう")+"</b></p><p class='sub' style='margin:0'>"+(nx?"あと"+(nx-n)+"日で「"+LB[nx]+"」":"鏡はとことん澄みました")+"<br>最長 "+longest()+"日</p></div></div>"+
- "<div class='week'>"+w+"</div><p class='sub' style='margin:12px 0 0;font-size:13px'>動画か会話のどちらかで薄い緑、両方で濃い緑になります。</p></div></div>";
+ streakCard()+"</div>";
 }
 
 /* ========== 設定 ========== */
@@ -1094,12 +1163,12 @@ function calendar(D){
 const clipName=id=>(CLIPS.find(c=>c.id===id)||{t:id}).t;
 function vRec(){
  const L0=S.logs.filter(l=>l&&Number.isFinite(l.t)),Tk=S.talks.filter(x=>x&&Number.isFinite(x.t)&&x.score!=null),M=L0.filter(l=>l.sec!=null);
- if(!L0.length&&!Tk.length&&!S.lessons.length)return"<h1>記録</h1><div class='scene' style='"+cvars(CHARS[S.char])+";margin-top:14px'><div class='say'>まだ記録がありません。1回練習すると、ここに残ります。</div>"+ava(S.char)+"</div><button class='btn' style='margin-top:14px' data-act='clipOpen' data-i='"+nextClip()+"'>最初の動画をやってみる</button>";
+ if(!L0.length&&!Tk.length&&!S.lessons.length)return"<h1>記録</h1><div class='scene' style='"+cvars(CHARS[S.char])+";margin-top:14px'><div class='say'>まだ記録がありません。1回練習すると、ここに残ります。</div>"+ava(S.char)+"</div><button class='btn' style='margin-top:14px' data-act='clipOpen' data-i='"+nextClip()+"'>最初のミラーリングをやってみる</button>";
  const bars=(a,h,lab)=>"<div class='chart' role='img' aria-label='"+lab+"'>"+a.map((v,i)=>"<i class='"+(i===a.length-1?"last":"")+"' style='height:"+Math.max(3,h(v))+"%'></i>").join("")+"</div>";
  const g=growth(Tk,M),tk=Tk.slice(-24),ms=M.slice(-24);
  const list=CALD?Tk.filter(x=>day(x.t)===CALD):Tk.slice(-5),ls=CALD?S.lessons.filter(l=>day(l.t)===CALD):[];
  const csv="datetime,scene,silence_sec\n"+L0.map(l=>new Date(l.t).toISOString()+","+l.scene+","+(l.sec==null?"timeout":l.sec.toFixed(2))).join("\n");
- return"<h1 style='margin-bottom:12px'>記録</h1><div class='two'><div><div class='stats'>"+[["ミラーリング",S.lessons.length+"回"],["会話",Tk.length+"回"],["声が出るまで 最短",M.length?Math.min(...M.map(l=>l.sec)).toFixed(1)+"秒":"—"],["会話の最高点",Tk.length?Math.max(...Tk.map(x=>x.score))+"点":"—"]].map(x=>"<div class='card'><span class='sub'>"+x[0]+"</span><b>"+x[1]+"</b></div>").join("")+"</div>"+
+ return"<h1 style='margin-bottom:12px'>記録</h1><div class='hm'><div>"+streakCard()+"<div class='stats'>"+[["ミラーリング",S.lessons.length+"回"],["会話",Tk.length+"回"],["声が出るまで 最短",M.length?Math.min(...M.map(l=>l.sec)).toFixed(1)+"秒":"—"],["会話の最高点",Tk.length?Math.max(...Tk.map(x=>x.score))+"点":"—"]].map(x=>"<div class='card'><span class='sub'>"+x[0]+"</span><b>"+x[1]+"</b></div>").join("")+"</div>"+
  "<div class='card'>"+calendar(dayTypes())+"</div><div class='card'><h2 style='margin:0 0 6px'>"+(CALD?CALD.split("-").slice(1).join("/")+"の記録":"最近の会話")+"</h2>"+
  (ls.length?ls.map(l=>"<div class='item'><span class='grow'>"+E(clipName(l.id))+"</span><span class='sub'>ミラーリング</span></div>").join(""):"")+
  (list.length?list.slice().reverse().map(x=>"<button class='item' data-act='hist' data-i='"+S.talks.indexOf(x)+"'><span class='grow'>"+E(x.topic)+"<br><span class='sub'>"+fmt(x.t)+"</span></span><b>"+x.score+"点</b>"+I("fwd")+"</button>").join(""):ls.length?"":"<p class='sub'>記録はありません。</p>")+"</div></div><div>"+
@@ -1110,7 +1179,7 @@ function vRec(){
 }
 
 /* ========== 画面の切り替え ========== */
-function tabbar(){return"<nav class='tabbar' aria-label='メニュー'>"+[["home","ホーム","home"],["mirror","動画","film"],["talk","会話","chat"],["rec","記録","chart"]].map(x=>"<button class='tab "+(tab===x[0]?"on":"")+"' data-go='"+x[0]+"'"+(tab===x[0]?" aria-current='page'":"")+">"+I(x[2])+x[1]+"</button>").join("")+"</nav>"}
+function tabbar(){return"<nav class='tabbar' aria-label='メニュー'>"+[["home","ホーム","home"],["mirror","ミラーリング","mirror"],["talk","会話","chat"],["rec","記録","chart"]].map(x=>"<button class='tab "+(tab===x[0]?"on":"")+"' data-go='"+x[0]+"'"+(tab===x[0]?" aria-current='page'":"")+">"+I(x[2])+x[1]+"</button>").join("")+"</nav>"}
 let view="home",tab="home",lastView=null;
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 function render(){
@@ -1132,6 +1201,7 @@ function act(a,d){
   case"turns":S.turns=+d.v;save();segSet(d,d.v);break;
   case"sens":case"pause":case"micMode":S[a]=d.v;save();segSet(d,d.v);break;
   case"hands":S.hands=d.v==="1";save();segSet(d,d.v);break;
+  case"popClose":closePop();break;
   case"mictest":micTest();break;
   case"mine":playMine(d.u);break;
   case"jp":{const e=document.querySelector("[data-jp='"+d.i+"']");if(e)e.textContent=CLIPS[MC.i].cues[+d.i].jp;break}
@@ -1187,7 +1257,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.voice;if(k){if(e.target.value)S.voices[k]=e.target.value;else delete S.voices[k];save();speak(CHARS[k].hi,null,k)}});
 document.addEventListener("input",e=>{if(e.target.id==="tin"&&T)T.draft=e.target.value});
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){if(e.target.id==="tin")sendTyped();else if(e.target.id==="goalIn")act("goalText",{})}});
+document.addEventListener("keydown",e=>{if($("pop")){if(e.key==="Escape")closePop();else if(e.key==="Tab")e.preventDefault();return}if(e.key==="Enter"&&!e.isComposing){if(e.target.id==="tin")sendTyped();else if(e.target.id==="goalIn")act("goalText",{})}});
 // 別のアプリに切り替えたら、声とマイクを止める
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)return;if(view==="clip"){if(PLAYING||CTL)startPlay(),refreshClip()}else if(view==="chat"){if(CTL)CTL.cancel();stopSpeak();if(T&&(T.st==="rec"||T.st==="ai")&&(T.free||T.turn<T.max)){T.st="me";render()}}});
 render();
